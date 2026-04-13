@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>伴手礼出海 · 商业计划</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf8;--bg2:#f2f1ed;--bg3:#eae8e3;--text:#1d1d1f;--text2:#6e6e73;--text3:#a1a1a6;--accent:#c8a97e;--accent2:#a68b5b;--green:#2d8653;--green-bg:#edf7f0;--red:#c4384b;--red-bg:#fdf0f0;--blue:#3a7cc4;--blue-bg:#eef4fb;--border:rgba(0,0,0,0.06);--card:#fff;--shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 16px rgba(0,0,0,0.04);--shadow-lg:0 2px 8px rgba(0,0,0,0.04),0 12px 40px rgba(0,0,0,0.08);--radius:16px;--radius-sm:10px;--fd:'Playfair Display','Georgia',serif;--fb:'DM Sans',-apple-system,'Helvetica Neue',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.65;font-size:15px;-webkit-text-size-adjust:100%}
+.ctn{max-width:860px;margin:0 auto;padding:0 clamp(16px,4vw,24px)}
+.hero{padding:clamp(40px,8vw,60px) 0 clamp(20px,4vw,32px);text-align:center}
+.hero-badge{display:inline-block;padding:6px 18px;border-radius:100px;background:var(--bg2);color:var(--text2);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:clamp(14px,3vw,20px)}
+.hero h1{font-family:var(--fd);font-size:clamp(28px,7vw,52px);font-weight:500;letter-spacing:-.02em;line-height:1.15;margin-bottom:14px}
+.hero h1 em{font-style:italic;color:var(--accent2)}
+.hero p{font-size:clamp(14px,3.5vw,16px);color:var(--text2);max-width:500px;margin:0 auto;line-height:1.7;padding:0 8px}
+.tabs-nav{display:flex;gap:4px;padding:4px;background:var(--bg2);border-radius:12px;margin:0 auto clamp(28px,6vw,48px);max-width:480px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.tab-btn{flex:1;padding:clamp(8px,2vw,10px) 4px;border-radius:9px;border:none;background:transparent;color:var(--text2);font-size:clamp(12px,2.8vw,13px);font-weight:500;cursor:pointer;transition:all .25s;font-family:var(--fb);white-space:nowrap}
+.tab-btn.active{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tab-btn:hover:not(.active){color:var(--text)}
+.tp{display:none}.tp.active{display:block;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.sec{padding:0 0 clamp(32px,6vw,48px)}
+.sl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px}
+.sec h2{font-family:var(--fd);font-size:clamp(24px,5vw,30px);font-weight:500;letter-spacing:-.02em;margin-bottom:10px}
+.sec>p{color:var(--text2);max-width:600px;margin-bottom:clamp(20px,4vw,28px);font-size:clamp(14px,3.2vw,15px)}
+.dv{height:1px;background:var(--border);margin:0 0 clamp(32px,6vw,48px)}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);padding:clamp(20px,4vw,28px);margin-bottom:16px;transition:box-shadow .3s}
+.card:hover{box-shadow:var(--shadow-lg)}
+.card h3{font-size:clamp(15px,3.5vw,16px);font-weight:600;margin-bottom:6px}
+.card p{color:var(--text2);font-size:clamp(13px,3vw,14px);line-height:1.6}
+.cg{display:grid;gap:clamp(12px,3vw,16px)}.cg2{grid-template-columns:1fr 1fr}.cg3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:640px){.cg2,.cg3{grid-template-columns:1fr}}
+.ci{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}
+.sr{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.5vw,16px);margin-bottom:clamp(24px,5vw,32px)}
+@media(max-width:640px){.sr{grid-template-columns:1fr}}
+.sc{background:var(--card);border-radius:var(--radius-sm);border:1px solid var(--border);padding:clamp(18px,4vw,24px);text-align:center}
+.sn{font-family:var(--fd);font-size:clamp(28px,6vw,36px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.su{font-size:clamp(14px,3.5vw,18px);color:var(--text2);font-weight:400}
+.sd{font-size:12px;color:var(--text2);margin-top:4px}
+
+/* Competitor table - horizontal scroll on mobile */
+.ct-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.ct{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);min-width:580px}
+.ct th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);padding:clamp(10px,2.5vw,14px) clamp(12px,3vw,20px);border-bottom:1px solid var(--border);background:var(--bg);white-space:nowrap}
+.ct td{padding:clamp(10px,2.5vw,14px) clamp(12px,3vw,20px);font-size:13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.ct tr:last-child td{border-bottom:none}
+.ct .hl{background:linear-gradient(135deg,#faf8f3,#f7f2ea)}
+.ct .hl td{font-weight:500}
+.tg{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+.tg.us{background:var(--blue-bg);color:var(--blue)}.tg.uk{background:var(--green-bg);color:var(--green)}.tg.ou{background:#fdf6ec;color:var(--accent2)}
+.pc{background:linear-gradient(135deg,#faf8f3,#f5f0e8);border-radius:var(--radius);padding:clamp(24px,5vw,36px);border:1px solid rgba(168,139,91,.15);margin-bottom:16px}
+.pc h3{font-family:var(--fd);font-size:clamp(18px,4.5vw,22px);font-weight:500;margin-bottom:12px}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+@media(max-width:640px){.pp{grid-template-columns:1fr}}
+.ppi{display:flex;gap:10px;font-size:clamp(13px,3vw,14px);color:var(--text2);line-height:1.55}
+.ppic{flex-shrink:0;width:24px;height:24px;border-radius:6px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px}
+.mb{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden}
+.mh{padding:clamp(18px,4vw,24px) clamp(20px,4vw,28px) clamp(16px,3vw,20px);border-bottom:1px solid var(--border)}
+.mh h3{font-size:clamp(16px,3.8vw,18px);font-weight:600}.mh p{font-size:13px;color:var(--text2);margin-top:4px}
+.mbd{padding:clamp(16px,3.5vw,24px) clamp(16px,3.5vw,28px)}
+.tl{position:relative;padding-left:36px}
+.tl::before{content:'';position:absolute;left:14px;top:8px;bottom:8px;width:1px;background:var(--bg3)}
+.ti{position:relative;padding-bottom:clamp(24px,5vw,32px)}.ti:last-child{padding-bottom:0}
+.td{position:absolute;left:-36px;top:2px;width:28px;height:28px;border-radius:50%;background:var(--card);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--accent2);z-index:1}
+.tw{font-size:11px;font-weight:600;color:var(--accent2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.tt{font-size:clamp(15px,3.8vw,17px);font-weight:600;margin-bottom:4px}
+.tb{font-size:12px;color:var(--text3);margin-bottom:6px}
+.tds{color:var(--text2);font-size:clamp(13px,3vw,14px);line-height:1.65}
+.tts{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.ttg{padding:4px 12px;border-radius:100px;background:var(--bg2);font-size:12px;color:var(--text2);font-weight:500}
+.bt{width:100%;border-collapse:collapse}
+.bt th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);padding:0 0 12px;border-bottom:1px solid var(--border)}
+.bt td{padding:12px 0;font-size:clamp(13px,3vw,14px);border-bottom:1px solid var(--border)}
+.bt td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.bt tr:last-child td{border-bottom:none}
+.btot{display:flex;justify-content:space-between;align-items:center;padding:16px 0 0;border-top:2px solid var(--text);margin-top:4px}
+.btot span:first-child{font-weight:600;font-size:15px}
+.btot span:last-child{font-family:var(--fd);font-size:clamp(24px,5vw,28px);font-weight:500;color:var(--accent2)}
+.rc{display:flex;gap:clamp(10px,2.5vw,16px);padding:clamp(16px,3.5vw,20px) clamp(16px,3.5vw,24px);background:var(--card);border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:10px}
+.rl{flex-shrink:0;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;letter-spacing:.04em;height:fit-content;margin-top:2px}
+.rh{background:var(--red-bg);color:var(--red)}.rm{background:#fff8ec;color:#b8860b}.rlo{background:var(--green-bg);color:var(--green)}
+.rc h4{font-size:clamp(13px,3vw,14px);font-weight:600;margin-bottom:4px}
+.rc p{font-size:clamp(12px,2.8vw,13px);color:var(--text2);line-height:1.55}
+.cs{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-lg);border:1px solid var(--border);overflow:hidden}
+.ch{padding:clamp(20px,4vw,28px) clamp(20px,4vw,32px) clamp(18px,3.5vw,24px);border-bottom:1px solid var(--border);background:linear-gradient(135deg,#faf8f5,#f5f0ea)}
+.ch h2{font-family:var(--fd);font-size:clamp(20px,4.5vw,24px);font-weight:500;margin-bottom:4px}
+.ch p{font-size:13px;color:var(--text2)}
+.cb{padding:clamp(20px,4vw,28px) clamp(16px,3.5vw,32px)}
+.ci2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,20px);margin-bottom:clamp(20px,4vw,28px)}
+@media(max-width:640px){.ci2{grid-template-columns:1fr}}
+.cf label{display:block;font-size:clamp(11px,2.5vw,12px);font-weight:600;color:var(--text2);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.cf .sro{display:flex;align-items:center;gap:clamp(8px,2vw,12px)}
+.cf input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:var(--bg3);outline:none;touch-action:manipulation}
+.cf input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--text);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.cf .sv{min-width:clamp(60px,14vw,72px);text-align:right;font-size:clamp(16px,4vw,20px);font-weight:600;font-variant-numeric:tabular-nums}
+.cf .sv small{font-size:clamp(10px,2.4vw,12px);font-weight:500;color:var(--text3)}
+.cdv{height:1px;background:var(--border);margin:0 0 clamp(20px,4vw,28px)}
+.crs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(10px,2.5vw,16px);margin-bottom:clamp(18px,4vw,24px)}
+@media(max-width:640px){.crs{grid-template-columns:1fr}}
+.rcd{padding:clamp(16px,3.5vw,20px);border-radius:var(--radius-sm);text-align:center}
+.rcd.rev{background:var(--blue-bg)}.rcd.cst{background:var(--bg2)}.rcd.pft{background:var(--green-bg)}.rcd.los{background:var(--red-bg)}
+.rla{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.rcd.rev .rla{color:var(--blue)}.rcd.cst .rla{color:var(--text2)}.rcd.pft .rla{color:var(--green)}.rcd.los .rla{color:var(--red)}
+.rv{font-family:var(--fd);font-size:clamp(22px,5vw,28px);font-weight:500}
+.rcd.rev .rv{color:var(--blue)}.rcd.cst .rv{color:var(--text)}.rcd.pft .rv{color:var(--green)}.rcd.los .rv{color:var(--red)}
+.rs{font-size:12px;color:var(--text2);margin-top:4px}
+.cbd{background:var(--bg);border-radius:var(--radius-sm);padding:clamp(16px,3.5vw,20px) clamp(16px,3.5vw,24px)}
+.cbd h4{font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em}
+.br{display:flex;justify-content:space-between;padding:6px 0;font-size:clamp(12px,2.8vw,13px)}
+.br span:first-child{color:var(--text2)}.br span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+.br.tot{border-top:1px solid var(--border);margin-top:8px;padding-top:12px;font-size:clamp(13px,3vw,14px)}
+.mbc{margin-top:20px}
+.mbl{display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px}
+.mbr{height:8px;border-radius:4px;background:var(--bg3);overflow:hidden}
+.mbf{height:100%;border-radius:4px;transition:width .4s ease,background .4s}
+.sbs{display:flex;gap:8px;margin-bottom:clamp(18px,4vw,24px);flex-wrap:wrap}
+.sb{padding:clamp(8px,2vw,8px) clamp(12px,3vw,16px);border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;font-family:var(--fb);color:var(--text2)}
+.sb:hover{border-color:var(--accent);color:var(--accent2)}
+.sb.act{background:var(--text);color:#fff;border-color:var(--text)}
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.kg{grid-template-columns:1fr}}
+.kc{padding:clamp(18px,4vw,24px);border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--card)}
+.kc h4{font-size:14px;font-weight:600;margin-bottom:8px}
+.km{font-family:var(--fd);font-size:clamp(20px,4.5vw,24px);font-weight:500;margin-bottom:4px}
+.kd{font-size:12px;color:var(--text2);line-height:1.5}
+.ft{text-align:center;padding:clamp(32px,6vw,48px) 0 clamp(48px,8vw,64px);color:var(--text3);font-size:13px}
+
+/* Mobile-specific: trends grid */
+@media(max-width:640px){
+  .trends-grid{grid-template-columns:1fr !important}
+  .model-grid{grid-template-columns:1fr !important}
+  .model-grid>div{border-bottom:1px solid var(--border);padding-bottom:16px !important}
+  .model-grid>div:last-child{border-bottom:none;padding-bottom:16px !important}
+  .funnel-step{gap:8px}
+  .funnel-label{min-width:70px;font-size:11px}
+  .funnel-num{min-width:50px;font-size:12px}
+  .funnel-drop{min-width:40px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="ctn">
+<div class="hero">
+<div class="hero-badge">Business Plan · 2026</div>
+<h1>东方美学，<em>西方婚礼</em></h1>
+<p>从伦敦出发，用中国供应链的包装设计能力，做英国市场的高端婚礼伴手礼。</p>
+</div>
+<div class="tabs-nav">
+<button class="tab-btn active" onclick="switchTab('market')">市场 & 定位</button>
+<button class="tab-btn" onclick="switchTab('plan')">商业计划</button>
+<button class="tab-btn" onclick="switchTab('calc')">利润 & 衡量</button>
+</div>
+</div>
+
+<!-- TAB 1 -->
+<div id="tab-market" class="tp active">
+<div class="ctn">
+<div class="sec">
+<div class="sl">市场规模</div>
+<h2>Wedding Favors 市场概览</h2>
+<p>婚礼伴手礼是成熟、稳定、高度分散的市场——没有绝对头部，小玩家有充足生存空间。</p>
+<div class="sr">
+<div class="sc"><div class="sn">£660<span class="su">亿</span></div><div class="sd">美国婚礼市场年总花费</div></div>
+<div class="sc"><div class="sn">27<span class="su">万场</span></div><div class="sd">英国每年婚礼数量</div></div>
+<div class="sc"><div class="sn">£2-8<span class="su">/个</span></div><div class="sd">UK wedding favor 主流价格带</div></div>
+</div>
+<div class="card" style="padding:24px 28px">
+<h3 style="margin-bottom:12px">2025-2026 关键趋势</h3>
+<div class="trends-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+<div><div style="font-size:14px;font-weight:600;margin-bottom:4px">设计驱动 / 品牌化</div><div style="font-size:13px;color:var(--text2);line-height:1.55">新人不接受千篇一律的批发品，愿意为有设计感、有品牌故事的伴手礼付溢价。</div></div>
+<div><div style="font-size:14px;font-weight:600;margin-bottom:4px">实用 > 装饰</div><div style="font-size:13px;color:var(--text2);line-height:1.55">宾客更喜欢能吃、能用的伴手礼。食品类（巧克力、茶、蜂蜜）持续最受欢迎。</div></div>
+<div><div style="font-size:14px;font-weight:600;margin-bottom:4px">可持续 / 环保</div><div style="font-size:13px;color:var(--text2);line-height:1.55">可回收包装、天然材质、减少塑料。环保是加分项，不只是口号。</div></div>
+<div><div style="font-size:14px;font-weight:600;margin-bottom:4px">多元文化融合</div><div style="font-size:13px;color:var(--text2);line-height:1.55">跨文化婚礼增长，新人想融入heritage元素但要求现代审美，不要老气。</div></div>
+</div>
+</div>
+</div>
+<div class="dv"></div>
+<div class="sec">
+<div class="sl">竞争格局</div>
+<h2>谁在做这门生意</h2>
+<p>市场高度分散，没有垄断者。现有玩家各有缺陷——正是我们的机会。</p>
+<div class="ct-wrap">
+<table class="ct">
+<thead><tr><th>竞争者</th><th>代表</th><th>优势</th><th>弱点</th></tr></thead>
+<tbody>
+<tr><td><span class="tg us">US</span> 垂直电商</td><td style="color:var(--text2)">Beau-coup<br>WeddingFavorsOutlet</td><td style="color:var(--text2)">品类全、SEO强</td><td style="color:var(--text2)">设计平庸、不做UK市场</td></tr>
+<tr><td><span class="tg uk">UK</span> Etsy卖家</td><td style="color:var(--text2)">大量手工个体户</td><td style="color:var(--text2)">个性化、有温度</td><td style="color:var(--text2)">产能有限、价格高、交期不稳</td></tr>
+<tr><td><span class="tg uk">UK</span> Amazon卖家</td><td style="color:var(--text2)">批发favor box</td><td style="color:var(--text2)">价格低、配送快</td><td style="color:var(--text2)">无设计、品质廉价、无品牌</td></tr>
+<tr><td><span class="tg us">高端品牌</span></td><td style="color:var(--text2)">Sugarfina<br>Fortnum & Mason</td><td style="color:var(--text2)">品牌强、品质高</td><td style="color:var(--text2)">太贵（£10+/个），无批量方案</td></tr>
+<tr class="hl"><td><span class="tg ou">我们</span></td><td style="color:var(--accent2)">高端品牌伴手礼</td><td style="color:var(--accent2)">设计差异化 + 品牌故事<br>+ 中等价位 + UK本地发货</td><td style="color:var(--accent2)">新品牌、需建立知名度</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="dv"></div>
+<div class="sec">
+<div class="sl">我们的定位</div>
+<h2>切入点 & 差异化</h2>
+<div class="pc">
+<h3>不是"中国喜糖"——是全球审美的高端伴手礼</h3>
+<p style="color:var(--text2);font-size:14px;line-height:1.65">我们的设计语言是国际化的：东方的、西方的、极简的、奢华的——取决于婚礼风格。核心卖点是精美包装设计 + 品牌调性 + 中等价位。供应链优势来自中国（包装和设计成本），但品牌面向全球审美。不做定制，做品牌——用标准化产品线实现规模化。</p>
+<div class="pp">
+<div class="ppi"><div class="ppic">1</div><div><strong>先切华人/亚裔婚礼</strong>——天然理解伴手礼文化，无需教育市场。伦敦华人社区是种子用户。</div></div>
+<div class="ppi"><div class="ppic">2</div><div><strong>拓展到主流UK市场</strong>——用"unique / artisan / design-forward"吸引对设计敏感的非亚裔新人。</div></div>
+<div class="ppi"><div class="ppic">3</div><div><strong>价格卡在£3-8/个</strong>——高于Amazon批发品（£0.5-2），低于高端品牌（£10+）。标准化产品线，不做定制，靠品牌和设计赚溢价。</div></div>
+<div class="ppi"><div class="ppic">4</div><div><strong>UK本地发货</strong>——对比跨境卖家，配送时效有保障（3-5天）。Wedding有硬性deadline，本地库存=可靠性。</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- TAB 2 -->
+<div id="tab-plan" class="tp">
+<div class="ctn">
+<div class="sec">
+<div class="sl">商业模式</div>
+<h2>怎么运作</h2>
+<div class="mb">
+<div class="mh"><h3>三段式供应链</h3><p>中国负责包装设计，英国负责食品和履约——完全绕开食品进口合规</p></div>
+<div class="mbd">
+<div class="cg cg3">
+<div style="text-align:center;padding:16px"><div style="font-size:28px;margin-bottom:8px">🇨🇳</div><div style="font-size:14px;font-weight:600;margin-bottom:4px">中国供应商（姐姐）</div><div style="font-size:13px;color:var(--text2);line-height:1.5">礼盒、丝带、装饰物<br>陶瓷小物、干花<br>海运批量到伦敦</div></div>
+<div style="text-align:center;padding:16px"><div style="font-size:28px;margin-bottom:8px">🇬🇧</div><div style="font-size:14px;font-weight:600;margin-bottom:4px">英国本地采购</div><div style="font-size:13px;color:var(--text2);line-height:1.5">巧克力、糖果、茶包<br>Costco / 批发商<br>无进口合规问题</div></div>
+<div style="text-align:center;padding:16px"><div style="font-size:28px;margin-bottom:8px">📦</div><div style="font-size:14px;font-weight:600;margin-bottom:4px">伦敦组装发货</div><div style="font-size:13px;color:var(--text2);line-height:1.5">手工组装礼盒<br>品牌标签封装<br>Royal Mail 发货</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="dv"></div>
+<div class="sec">
+<div class="sl">执行路径</div>
+<h2>12 周启动计划</h2>
+<p>每周10-20小时，业余完成。总预算 ≈ £990。</p>
+<div class="tl">
+<div class="ti"><div class="td">1</div><div class="tw">Week 1-2</div><div class="tt">产品 & 供应链</div><div class="tb">预算 £200-300 · 15-20h</div><div class="tds">跟姐姐确认3-5个礼盒SKU（包含东方风格和西方风格），寄样品到伦敦。同步找本地巧克力/糖果批发商。确定品牌名。手机拍产品照和短视频。</div><div class="tts"><span class="ttg">确认SKU</span><span class="ttg">寄样品</span><span class="ttg">品牌命名</span><span class="ttg">拍摄素材</span></div></div>
+<div class="ti"><div class="td">2</div><div class="tw">Week 3-4</div><div class="tt">建站 & 基础设施</div><div class="tb">预算 £80 · 20-30h</div><div class="tds">Shopify开店，装GA4/Meta Pixel/Pinterest Tag追踪。设GBP货币、UK运费、Stripe支付。同步上Etsy UK。</div><div class="tts"><span class="ttg">Shopify</span><span class="ttg">域名</span><span class="ttg">GA4</span><span class="ttg">Pixel</span><span class="ttg">Etsy UK</span></div></div>
+<div class="ti"><div class="td">3</div><div class="tw">Week 5-6</div><div class="tt">内容 & 素材</div><div class="tb">预算 £0 · 15-25h</div><div class="tds">写英文文案，制作广告素材（静态图+视频）。写2篇SEO文章。建Pinterest/Instagram账号并发布初始内容。设Klaviyo邮件自动化。</div><div class="tts"><span class="ttg">文案</span><span class="ttg">广告素材</span><span class="ttg">SEO</span><span class="ttg">社媒</span><span class="ttg">邮件</span></div></div>
+<div class="ti"><div class="td">4</div><div class="tw">Week 7-8</div><div class="tt">广告测试启动</div><div class="tb">预算 £300/月广告费 · 10-15h</div><div class="tds">Pinterest + Instagram Ads 各£150/月测试。每3天看数据调整。Google Ads暂不开。收集前几单反馈和Review。</div><div class="tts"><span class="ttg">Pinterest Ads</span><span class="ttg">Meta Ads</span><span class="ttg">数据分析</span><span class="ttg">收集Review</span></div></div>
+<div class="ti"><div class="td">5</div><div class="tw">Week 9-12</div><div class="tt">迭代优化</div><div class="tb">预算 £300/月广告费 · 10-15h/周</div><div class="tds">GA4分析渠道ROI。砍差的SKU加倍好的。优化landing page。测试Google Search Ads。评估3PL需求。全流程复盘。</div><div class="tts"><span class="ttg">GA4复盘</span><span class="ttg">SKU优化</span><span class="ttg">Google Ads</span><span class="ttg">3PL评估</span></div></div>
+</div>
+</div>
+<div class="dv"></div>
+<div class="sec">
+<div class="sl">预算</div>
+<h2>12 周总花费</h2>
+<div class="card" style="padding:32px">
+<table class="bt">
+<thead><tr><th>项目</th><th style="text-align:right">费用</th></tr></thead>
+<tbody>
+<tr><td>Shopify Basic × 3个月</td><td>£70</td></tr>
+<tr><td>.com 域名（1年）</td><td>£12</td></tr>
+<tr><td>首批包装 + 库存（中国海运）</td><td>£200</td></tr>
+<tr><td>本地食品采购</td><td>£80</td></tr>
+<tr><td>品牌标签 / 包装贴纸</td><td>£30</td></tr>
+<tr><td>Pinterest Ads（2个月）</td><td>£300</td></tr>
+<tr><td>Meta Ads（2个月）</td><td>£300</td></tr>
+</tbody>
+</table>
+<div class="btot"><span>12周总计</span><span>≈ £990</span></div>
+</div>
+<div style="font-size:13px;color:var(--text3);margin-top:8px;line-height:1.7;padding:0 4px">* GA4、Pixel、Tag全部免费 &nbsp;* Klaviyo免费版250 contacts &nbsp;* Etsy listing $0.20/个 &nbsp;* 拍摄用iPhone</div>
+</div>
+<div class="dv"></div>
+<div class="sec">
+<div class="sl">工具</div>
+<h2>需要什么工具</h2>
+<div class="cg cg2">
+<div class="card"><div class="ci" style="background:#fdf0ea">🛒</div><h3>开店</h3><p><strong>Shopify Basic</strong> — 建站收款<br><strong>Etsy UK</strong> — 免费补充渠道<br><strong>Stripe</strong> — 支付处理</p></div>
+<div class="card"><div class="ci" style="background:var(--blue-bg)">📊</div><h3>数据追踪</h3><p><strong>GA4</strong> — 全渠道汇总（免费）<br><strong>Meta Pixel</strong> — IG广告追踪<br><strong>Pinterest Tag</strong> — Pin追踪</p></div>
+<div class="card"><div class="ci" style="background:#fff8ec">📢</div><h3>广告投放</h3><p><strong>Pinterest Ads</strong> — 婚礼品类首选<br><strong>Meta Ads</strong> — Instagram展示<br><strong>Google Ads</strong> — 后期search</p></div>
+<div class="card"><div class="ci" style="background:var(--green-bg)">📬</div><h3>运营</h3><p><strong>Klaviyo</strong> — 邮件自动化<br><strong>Royal Mail</strong> — UK配送<br><strong>Canva</strong> — 素材设计</p></div>
+</div>
+</div>
+<div class="dv"></div>
+<div class="sec">
+<div class="sl">风险</div>
+<h2>可能遇到的问题</h2>
+<div class="rc"><div class="rl rh">高</div><div><h4>没有订单 / 转化率太低</h4><p>广告花了钱但没人买。<strong>应对：</strong>£600广告费花完转化率&lt;1%且无改善，立即停下复盘，不追加预算。</p></div></div>
+<div class="rc"><div class="rl rh">高</div><div><h4>物流时效</h4><p>婚礼有硬性deadline，迟到=灾难。<strong>应对：</strong>产品页标注lead time（提前3周），库存留buffer，tracked delivery。</p></div></div>
+<div class="rc"><div class="rl rm">中</div><div><h4>海运包装损坏</h4><p>精美礼盒运输中被压。<strong>应对：</strong>加厚外箱+内部填充，首批小量测试。</p></div></div>
+<div class="rc"><div class="rl rm">中</div><div><h4>定价不被接受</h4><p>UK主流£2-5/个。<strong>应对：</strong>用利润计算器测算不同定价，确保成本结构可行。</p></div></div>
+<div class="rc"><div class="rl rlo">低</div><div><h4>海关 / 合规</h4><p>非食品包装无特殊限制，食品本地采购。完全绕开进口合规，风险极低。</p></div></div>
+<div class="rc"><div class="rl rlo">低</div><div><h4>组装产能</h4><p>5-8分钟/盒。月50单×10个=500盒≈周末2天。超量再请帮手。</p></div></div>
+</div>
+</div>
+</div>
+
+<!-- TAB 3 -->
+<div id="tab-calc" class="tp">
+<div class="ctn">
+
+<!-- SECTION 1: AD FUNNEL SIMULATOR -->
+<div class="sec">
+<div class="sl">广告漏斗模拟</div>
+<h2>从广告到订单，每一步流失多少？</h2>
+<p>冷启动场景：100%付费流量，0 organic。调整每个漏斗环节的转化率，看最终能拿到多少订单。</p>
+
+<div class="cs">
+<div class="ch"><h2>广告漏斗计算器</h2><p>模拟 impression → click → 加购 → 结账 → 付款 → 实际收货 的完整链路</p></div>
+<div class="cb">
+
+<!-- Ad inputs -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px">
+<div class="cf"><label>每月广告预算（£）</label><div class="sro"><input type="range" id="a_budget" min="100" max="2000" value="300" step="50" oninput="calcFunnel()"><div class="sv" id="a_budget_v">£300</div></div></div>
+<div class="cf"><label>平均CPM（每千次展示成本 £）</label><div class="sro"><input type="range" id="a_cpm" min="3" max="20" value="8" step="0.5" oninput="calcFunnel()"><div class="sv" id="a_cpm_v">£8.00</div></div>
+<div style="font-size:11px;color:var(--text3);margin-top:4px">Pinterest/IG 婚礼品类参考: £6-12</div>
+</div>
+</div>
+
+<div class="cdv"></div>
+
+<!-- Funnel rates -->
+<div style="margin-bottom:8px;font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.06em;text-transform:uppercase">漏斗各环节转化率</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+<div class="cf"><label>广告点击率 CTR</label><div class="sro"><input type="range" id="a_ctr" min="0.3" max="4" value="1.2" step="0.1" oninput="calcFunnel()"><div class="sv" id="a_ctr_v" style="font-size:18px">1.2%</div></div>
+<div style="font-size:11px;color:var(--text3);margin-top:4px">冷启动参考: 0.8-2.0%</div>
+</div>
+<div class="cf"><label>浏览产品页率（点击→看产品）</label><div class="sro"><input type="range" id="a_view" min="20" max="80" value="55" step="5" oninput="calcFunnel()"><div class="sv" id="a_view_v" style="font-size:18px">55%</div></div>
+<div style="font-size:11px;color:var(--text3);margin-top:4px">其余bounce掉了</div>
+</div>
+<div class="cf"><label>加购率（产品页→加购物车）</label><div class="sro"><input type="range" id="a_atc" min="2" max="20" value="8" step="0.5" oninput="calcFunnel()"><div class="sv" id="a_atc_v" style="font-size:18px">8.0%</div></div>
+<div style="font-size:11px;color:var(--text3);margin-top:4px">Shopify均值 ~7-9%</div>
+</div>
+<div class="cf"><label>结账率（加购→开始结账）</label><div class="sro"><input type="range" id="a_co" min="20" max="70" value="45" step="5" oninput="calcFunnel()"><div class="sv" id="a_co_v" style="font-size:18px">45%</div></div>
+<div style="font-size:11px;color:var(--text3);margin-top:4px">很多人加了购物车不结账</div>
+</div>
+<div class="cf"><label>付款成功率（结账→付款完成）</label><div class="sro"><input type="range" id="a_pay" min="40" max="90" value="65" step="5" oninput="calcFunnel()"><div class="sv" id="a_pay_v" style="font-size:18px">65%</div></div>
+<div style="font-size:11px;color:var(--text3);margin-top:4px">填地址/支付环节流失</div>
+</div>
+<div class="cf"><label>退货率</label><div class="sro"><input type="range" id="a_ret" min="0" max="15" value="3" step="0.5" oninput="calcFunnel()"><div class="sv" id="a_ret_v" style="font-size:18px">3.0%</div></div>
+<div style="font-size:11px;color:var(--text3);margin-top:4px">标准化产品退货率通常较低</div>
+</div>
+</div>
+
+<div class="cdv"></div>
+
+<!-- Funnel visualization -->
+<div id="funnel_viz"></div>
+
+<!-- Key metrics -->
+<div class="crs" id="funnel_metrics" style="margin-top:24px"></div>
+
+<!-- Recommendations -->
+<div id="funnel_recs" style="margin-top:20px"></div>
+
+</div>
+</div>
+</div>
+
+<div class="dv"></div>
+
+<!-- SECTION 2: PROFIT CALCULATOR -->
+<div class="sec">
+<div class="sl">利润模型</div>
+<h2>能赚多少钱？</h2>
+<p>基于上面漏斗算出的订单量，或自己手动调整。汇率 1 GBP = 9.2 RMB。</p>
+<div class="sbs">
+<button class="sb" onclick="setS('c',this)">🌱 保守</button>
+<button class="sb" onclick="setS('m',this)">📈 中等</button>
+<button class="sb" onclick="setS('o',this)">🚀 乐观</button>
+<button class="sb" id="syncBtn" onclick="syncFunnel(this)" style="border-color:var(--blue);color:var(--blue)">⬆ 用漏斗结果填充</button>
+</div>
+<div class="cs">
+<div class="ch"><h2>利润计算器</h2><p>输入成本和预估销量，计算每月利润</p></div>
+<div class="cb">
+<div class="ci2">
+<div class="cf"><label>单个礼盒包装成本（¥ RMB）</label><div class="sro"><input type="range" id="s1" min="3" max="30" value="8" step="0.5" oninput="calc()"><div class="sv" id="v1"></div></div></div>
+<div class="cf"><label>单个食品填充成本（£ GBP）</label><div class="sro"><input type="range" id="s2" min="0.3" max="3" value="1" step="0.1" oninput="calc()"><div class="sv" id="v2"></div></div></div>
+<div class="cf"><label>单个礼盒售价（£ GBP）</label><div class="sro"><input type="range" id="s3" min="2" max="12" value="5" step="0.5" oninput="calc()"><div class="sv" id="v3"></div></div></div>
+<div class="cf"><label>每月订单数</label><div class="sro"><input type="range" id="s4" min="1" max="200" value="30" step="1" oninput="calc()"><div class="sv" id="v4"></div></div></div>
+<div class="cf"><label>每单平均礼盒数</label><div class="sro"><input type="range" id="s5" min="5" max="150" value="50" step="5" oninput="calc()"><div class="sv" id="v5"></div></div></div>
+<div class="cf"><label>每月广告费（£ GBP）</label><div class="sro"><input type="range" id="s6" min="0" max="2000" value="300" step="50" oninput="calc()"><div class="sv" id="v6"></div></div></div>
+</div>
+<div class="cdv"></div>
+<div class="crs" id="res"></div>
+<div class="cbd" id="bd"></div>
+<div class="mbc"><div class="mbl"><span>利润率</span><span id="mp">0%</span></div><div class="mbr"><div class="mbf" id="mf" style="width:0"></div></div></div>
+</div>
+</div>
+</div>
+
+<div class="dv"></div>
+
+<!-- SECTION 3: KPIs -->
+<div class="sec">
+<div class="sl">衡量标准</div>
+<h2>Week 12 怎么算成功</h2>
+<p>跑通流程比赚钱更重要。这是你在第12周应该能回答的问题。</p>
+<div class="kg">
+<div class="kc" style="border-left:3px solid var(--green)"><h4>必须达成</h4><div class="km" style="color:var(--green)">≥ 10 单</div><div class="kd">有真实付费订单。跑通全链路：建站→素材→投放→转化→组装→发货→收款。</div></div>
+<div class="kc" style="border-left:3px solid var(--blue)"><h4>网站转化率</h4><div class="km" style="color:var(--blue)">≥ 1.5%</div><div class="kd">session → purchase。低于1%=产品或页面有问题。行业benchmark 1-3%。</div></div>
+<div class="kc" style="border-left:3px solid var(--accent2)"><h4>广告回报</h4><div class="km" style="color:var(--accent2)">ROAS ≥ 2</div><div class="kd">花£1广告费赚回£2收入。低于1.5=素材/受众/定价有问题。</div></div>
+<div class="kc" style="border-left:3px solid var(--text3)"><h4>理想状态</h4><div class="km">月 20+ 单</div><div class="kd">稳定出单，至少1个SKU有复购。清楚哪个渠道和SKU值得继续。</div></div>
+</div>
+<div class="card" style="margin-top:24px;border-left:3px solid var(--red);padding:24px 28px">
+<h3 style="color:var(--red);font-size:15px">什么时候该止损</h3>
+<p style="margin-top:6px">£600广告费花完（约2个月），转化率持续&lt;0.5%且2轮素材/受众调整后仍无改善——停下来。复盘产品和定位。花£1,000学到全套流程经验，本身就是这个项目的价值。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="ctn"><div class="ft">Made for 姐姐 · April 2026</div></div>
+
+<style>
+.funnel-step{display:flex;align-items:center;gap:16px;margin-bottom:2px}
+.funnel-bar-wrap{flex:1;position:relative;height:36px;display:flex;align-items:center}
+.funnel-bar{height:100%;border-radius:6px;transition:width .4s ease;min-width:2px;position:relative}
+.funnel-label{min-width:110px;font-size:12px;font-weight:500;color:var(--text2);text-align:right;flex-shrink:0}
+.funnel-num{min-width:80px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0}
+.funnel-drop{font-size:11px;color:var(--red);min-width:60px;text-align:right;flex-shrink:0}
+.funnel-arrow{text-align:center;color:var(--text3);font-size:11px;padding:2px 0 2px 126px}
+.rec-card{padding:16px 20px;border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:8px;background:var(--card)}
+.rec-card .rec-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.rec-card .rec-desc{font-size:12px;color:var(--text2);line-height:1.5}
+.rec-good{border-left:3px solid var(--green)}
+.rec-warn{border-left:3px solid #b8860b}
+.rec-bad{border-left:3px solid var(--red)}
+</style>
+
+<script>
+var R=9.2;
+
+function switchTab(id){
+document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active')});
+document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});
+document.getElementById('tab-'+id).classList.add('active');
+var m={market:0,plan:1,calc:2};
+document.querySelectorAll('.tab-btn')[m[id]].classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ============ FUNNEL CALCULATOR ============
+var funnelOrders=0;
+function calcFunnel(){
+var budget=parseFloat(document.getElementById('a_budget').value);
+var cpm=parseFloat(document.getElementById('a_cpm').value);
+var ctr=parseFloat(document.getElementById('a_ctr').value)/100;
+var viewRate=parseFloat(document.getElementById('a_view').value)/100;
+var atcRate=parseFloat(document.getElementById('a_atc').value)/100;
+var coRate=parseFloat(document.getElementById('a_co').value)/100;
+var payRate=parseFloat(document.getElementById('a_pay').value)/100;
+var retRate=parseFloat(document.getElementById('a_ret').value)/100;
+
+// Update display
+document.getElementById('a_budget_v').textContent='£'+budget;
+document.getElementById('a_cpm_v').textContent='£'+cpm.toFixed(2);
+document.getElementById('a_ctr_v').textContent=(ctr*100).toFixed(1)+'%';
+document.getElementById('a_view_v').textContent=Math.round(viewRate*100)+'%';
+document.getElementById('a_atc_v').textContent=(atcRate*100).toFixed(1)+'%';
+document.getElementById('a_co_v').textContent=Math.round(coRate*100)+'%';
+document.getElementById('a_pay_v').textContent=Math.round(payRate*100)+'%';
+document.getElementById('a_ret_v').textContent=(retRate*100).toFixed(1)+'%';
+
+// Funnel math
+var impressions=Math.round(budget/cpm*1000);
+var clicks=Math.round(impressions*ctr);
+var productViews=Math.round(clicks*viewRate);
+var addToCarts=Math.round(productViews*atcRate);
+var checkouts=Math.round(addToCarts*coRate);
+var purchases=Math.round(checkouts*payRate);
+var returns=Math.round(purchases*retRate);
+var netOrders=purchases-returns;
+funnelOrders=Math.max(1,netOrders);
+
+// CPC and CAC
+var cpc=clicks>0?(budget/clicks):0;
+var cac=purchases>0?(budget/purchases):0;
+var overallCR=clicks>0?(purchases/clicks*100):0;
+
+// Funnel bars
+var maxVal=impressions;
+var steps=[
+{label:'广告展示',val:impressions,color:'var(--blue)',drop:''},
+{label:'点击到站',val:clicks,color:'var(--blue)',drop:'-'+(impressions-clicks).toLocaleString()},
+{label:'浏览产品页',val:productViews,color:'#3a7cc4',drop:'-'+(clicks-productViews).toLocaleString()},
+{label:'加购物车',val:addToCarts,color:'var(--accent2)',drop:'-'+(productViews-addToCarts).toLocaleString()},
+{label:'开始结账',val:checkouts,color:'var(--accent2)',drop:'-'+(addToCarts-checkouts).toLocaleString()},
+{label:'付款成功',val:purchases,color:'var(--green)',drop:'-'+(checkouts-purchases).toLocaleString()},
+{label:'扣除退货',val:netOrders,color:'var(--green)',drop:returns>0?('-'+returns):''} 
+];
+
+var html='';
+for(var i=0;i<steps.length;i++){
+var s=steps[i];
+var pct=maxVal>0?Math.max(0.5,s.val/maxVal*100):0;
+html+='<div class="funnel-step">';
+html+='<div class="funnel-label">'+s.label+'</div>';
+html+='<div class="funnel-bar-wrap"><div class="funnel-bar" style="width:'+pct+'%;background:'+s.color+';opacity:'+(0.4+0.6*(1-i/steps.length))+'"></div></div>';
+html+='<div class="funnel-num">'+s.val.toLocaleString()+'</div>';
+html+='<div class="funnel-drop">'+s.drop+'</div>';
+html+='</div>';
+if(i<steps.length-1){
+html+='<div class="funnel-arrow">↓</div>';
+}
+}
+document.getElementById('funnel_viz').innerHTML=html;
+
+// Key metrics
+document.getElementById('funnel_metrics').innerHTML=
+'<div class="rcd rev"><div class="rla">每次点击成本 CPC</div><div class="rv" style="font-size:24px">£'+cpc.toFixed(2)+'</div><div class="rs">'+clicks.toLocaleString()+' 次点击</div></div>'+
+'<div class="rcd cst"><div class="rla">获客成本 CAC</div><div class="rv" style="font-size:24px">£'+cac.toFixed(0)+'</div><div class="rs">每获得1个付费订单</div></div>'+
+'<div class="rcd '+(netOrders>=10?'pft':'los')+'"><div class="rla">月净订单</div><div class="rv" style="font-size:24px">'+netOrders+'</div><div class="rs">整体转化率 '+overallCR.toFixed(2)+'%</div></div>';
+
+// Recommendations
+var recs='';
+if(ctr<0.008) recs+='<div class="rec-card rec-bad"><div class="rec-title">CTR 过低 ('+((ctr*100).toFixed(1))+'%)</div><div class="rec-desc">广告素材吸引力不够。建议：换主图（用lifestyle场景图替代白底图），文案突出设计感和品牌故事。测试视频素材，通常CTR比静态图高50%。</div></div>';
+else if(ctr<0.015) recs+='<div class="rec-card rec-warn"><div class="rec-title">CTR 尚可 ('+((ctr*100).toFixed(1))+'%)</div><div class="rec-desc">在正常范围但有提升空间。可以A/B测试不同素材角度：unboxing视频 vs 婚礼场景摆拍 vs 产品flat lay，看哪类素材CTR最高。</div></div>';
+else recs+='<div class="rec-card rec-good"><div class="rec-title">CTR 不错 ('+((ctr*100).toFixed(1))+'%)</div><div class="rec-desc">素材吸引力OK，继续保持。注意监控频次——同一素材展示3-4次后CTR会下降，准备备用素材轮换。</div></div>';
+
+var siteConv=clicks>0?(purchases/clicks*100):0;
+if(siteConv<1) recs+='<div class="rec-card rec-bad"><div class="rec-title">网站转化率过低 ('+siteConv.toFixed(2)+'%)</div><div class="rec-desc">人来了不买。排查：产品页图片是否足够好？价格是否有竞争力？是否有trust signals（reviews、安全支付标识）？结账流程是否太复杂？用GA4看具体哪一步流失最大。</div></div>';
+else if(siteConv<2) recs+='<div class="rec-card rec-warn"><div class="rec-title">网站转化率一般 ('+siteConv.toFixed(2)+'%)</div><div class="rec-desc">在行业benchmark范围内（1-3%），但有优化空间。优先优化加购率——产品页加"婚礼场景图"、添加size guide、加urgency提示（如"建议提前3周下单"）。</div></div>';
+else recs+='<div class="rec-card rec-good"><div class="rec-title">网站转化率良好 ('+siteConv.toFixed(2)+'%)</div><div class="rec-desc">高于行业平均。重心可以转到拉更多流量（加广告预算）而非优化转化率。</div></div>';
+
+if(cac>30) recs+='<div class="rec-card rec-bad"><div class="rec-title">获客成本过高 £'+cac.toFixed(0)+'/单</div><div class="rec-desc">如果平均客单价低于£'+Math.round(cac*2)+'，你会亏钱。要么提高转化率（优化网站），要么降低CPC（优化素材），要么提高客单价（upsell、提高每单礼盒数）。</div></div>';
+else if(cac>15) recs+='<div class="rec-card rec-warn"><div class="rec-title">获客成本中等 £'+cac.toFixed(0)+'/单</div><div class="rec-desc">可以接受但需要关注。确保你的平均订单金额（每单礼盒数×单价）远高于CAC。设置abandoned cart邮件能免费回收10-15%的流失订单。</div></div>';
+else recs+='<div class="rec-card rec-good"><div class="rec-title">获客成本低 £'+cac.toFixed(0)+'/单</div><div class="rec-desc">表现很好。可以考虑增加预算来获取更多订单，同时监控CAC是否随预算增加而上升。</div></div>';
+
+if(retRate>0.08) recs+='<div class="rec-card rec-warn"><div class="rec-title">退货率偏高 ('+(retRate*100).toFixed(1)+'%)</div><div class="rec-desc">检查产品图片是否与实物一致，描述是否准确。伴手礼退货率通常很低（2-3%），如果高于5%说明产品预期管理有问题。</div></div>';
+
+document.getElementById('funnel_recs').innerHTML='<div style="font-size:12px;font-weight:600;color:var(--text2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px">诊断 & 建议</div>'+recs;
+}
+
+// ============ PROFIT CALCULATOR ============
+var sc2={c:{s1:6,s2:0.8,s3:4.5,s4:15,s5:30,s6:200},m:{s1:8,s2:1,s3:5,s4:30,s5:50,s6:300},o:{s1:10,s2:1.2,s3:6,s4:60,s5:80,s6:500}};
+function setS(n,el){
+var s=sc2[n];for(var k in s)document.getElementById(k).value=s[k];
+document.querySelectorAll('.sb').forEach(function(b){b.classList.remove('act')});
+el.classList.add('act');
+document.getElementById('syncBtn').classList.remove('act');
+calc();
+}
+function syncFunnel(el){
+var budget=parseFloat(document.getElementById('a_budget').value);
+document.getElementById('s4').value=Math.max(1,funnelOrders);
+document.getElementById('s6').value=budget;
+document.querySelectorAll('.sb').forEach(function(b){b.classList.remove('act')});
+el.classList.add('act');
+calc();
+}
+function calc(){
+var b=parseFloat(document.getElementById('s1').value),
+f=parseFloat(document.getElementById('s2').value),
+p=parseFloat(document.getElementById('s3').value),
+o=parseInt(document.getElementById('s4').value),
+q=parseInt(document.getElementById('s5').value),
+a=parseFloat(document.getElementById('s6').value),
+bg=b/R,tb=o*q,
+rev=tb*p,cogs=tb*(bg+f),
+sh=o*6.5,sp=23,lb=tb*0.05,ob=o*1.5,
+sf=rev*0.029+o*0.3,
+tc=cogs+sh+sp+lb+ob+a+sf,
+pr=rev-tc,mg=rev>0?pr/rev*100:0,
+ua=tb>0?tc/tb:0,up=p-ua;
+document.getElementById('v1').innerHTML='¥'+b.toFixed(1)+' <small>≈ £'+bg.toFixed(2)+'</small>';
+document.getElementById('v2').textContent='£'+f.toFixed(2);
+document.getElementById('v3').textContent='£'+p.toFixed(2);
+document.getElementById('v4').textContent=o;
+document.getElementById('v5').textContent=q;
+document.getElementById('v6').textContent='£'+a;
+var pc=pr>=0?'pft':'los';
+document.getElementById('res').innerHTML=
+'<div class="rcd rev"><div class="rla">月收入</div><div class="rv">£'+Math.round(rev).toLocaleString()+'</div><div class="rs">'+tb.toLocaleString()+' 个礼盒</div></div>'+
+'<div class="rcd cst"><div class="rla">月总成本</div><div class="rv">£'+Math.round(tc).toLocaleString()+'</div><div class="rs">含广告+手续费</div></div>'+
+'<div class="rcd '+pc+'"><div class="rla">月'+(pr>=0?'利润':'亏损')+'</div><div class="rv">'+(pr>=0?'':'-')+'£'+Math.abs(Math.round(pr)).toLocaleString()+'</div><div class="rs">利润率 '+mg.toFixed(1)+'%</div></div>';
+document.getElementById('bd').innerHTML=
+'<h4>成本明细</h4>'+
+bdr('包装（¥'+b+'/个 × '+tb+'个）','£'+Math.round(tb*bg))+
+bdr('食品（£'+f.toFixed(2)+'/个 × '+tb+'个）','£'+Math.round(tb*f))+
+bdr('标签（£0.05/个 × '+tb+'个）','£'+Math.round(lb))+
+bdr('UK快递（£6.50/单 × '+o+'单）','£'+Math.round(sh))+
+bdr('外包装箱（£1.50/单 × '+o+'单）','£'+Math.round(ob))+
+bdr('Stripe手续费（2.9%+30p）','£'+Math.round(sf))+
+bdr('Shopify月费','£'+sp)+
+bdr('广告费','£'+a)+
+'<div class="br tot"><span>月总成本</span><span>£'+Math.round(tc)+'</span></div>'+
+'<div class="br" style="padding-top:10px"><span>每盒全摊成本</span><span>£'+ua.toFixed(2)+'</span></div>'+
+'<div class="br"><span>每盒利润</span><span style="color:'+(up>0?'var(--green)':'var(--red)')+'">£'+up.toFixed(2)+'</span></div>';
+var cm=Math.max(0,Math.min(100,mg)),mf=document.getElementById('mf');
+mf.style.width=cm+'%';
+mf.style.background=mg>30?'var(--green)':mg>10?'#b8860b':'var(--red)';
+document.getElementById('mp').textContent=mg.toFixed(1)+'%';
+}
+function bdr(l,v){return '<div class="br"><span>'+l+'</span><span>'+v+'</span></div>';}
+
+calcFunnel();
+calc();
+</script>
+</body>
+</html>
